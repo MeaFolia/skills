@@ -1,0 +1,10 @@
+{
+  "module": "schedule.find_slots",
+  "version": "1.0.0",
+  "slot": {
+    "start_minute": 570,
+    "end_minute": 600
+  },
+  "reason": "found",
+  "fee_minor": 0
+}

@@ -1,0 +1,17 @@
+{
+  "module": "schedule.find_slots",
+  "version": "1.0.0",
+  "input": {
+    "windows": [
+      {
+        "start_minute": 540,
+        "end_minute": 630
+      },
+      {
+        "start_minute": 570,
+        "end_minute": 660
+      }
+    ],
+    "duration_minutes": 30
+  }
+}
