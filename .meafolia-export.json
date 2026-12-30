@@ -2,8 +2,9 @@
   "format": 1,
   "repository": "MeaFolia/skills",
   "sha256": {
-    "README.md": "c0699b0a7f8b7fe66fc84e11a037832dc3e701ee31edfb04097300426b6eee1a",
-    "skills/find-common-slot/SKILL.md": "5ac122fe9ea93c2ac4dedc0dd987e2e3519421528b6bfb71b2e61e3a290864ba",
+    "LICENSE": "3ed21b7172fd844e73e683e2ac45c0da48331ca8aae09a4c2739bf83f5723e8e",
+    "README.md": "120dc7025577fa7976fc979c8af97f3c0951007fadb2732a0378fc736673941d",
+    "skills/find-common-slot/SKILL.md": "e60ec5668960b423ca0c8c9f1d9a27cafe93bd18d985a299d1ecc4bc4c9e4491",
     "skills/find-common-slot/references/expected.json": "db457332ac467ed4f1e2e0cc001310020281558ecee5eeed2a6ba36459505f82",
     "skills/find-common-slot/references/request.json": "5ee123e4f27074a6c17625f19ccb979dc7f1a51dc1ca23eb0b4a591f22fd3d39",
     "skills/find-common-slot/scripts/discover.py": "765fc2c2b569da9ad5118e916b3d980846026583ab1bad8e6f3de334aea16eec"
