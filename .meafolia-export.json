@@ -7,6 +7,6 @@
     "skills/find-common-slot/SKILL.md": "e60ec5668960b423ca0c8c9f1d9a27cafe93bd18d985a299d1ecc4bc4c9e4491",
     "skills/find-common-slot/references/expected.json": "db457332ac467ed4f1e2e0cc001310020281558ecee5eeed2a6ba36459505f82",
     "skills/find-common-slot/references/request.json": "5ee123e4f27074a6c17625f19ccb979dc7f1a51dc1ca23eb0b4a591f22fd3d39",
-    "skills/find-common-slot/scripts/discover.py": "765fc2c2b569da9ad5118e916b3d980846026583ab1bad8e6f3de334aea16eec"
+    "skills/find-common-slot/scripts/discover.py": "47119dc9a73234239eecf976ee1334786b26276ddfa039662bb1e2fdf5aa6425"
   }
 }

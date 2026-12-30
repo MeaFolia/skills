@@ -3,6 +3,7 @@ import argparse
 import http.client
 import ipaddress
 import json
+import os
 import re
 import sys
 from urllib.parse import urlsplit
@@ -122,8 +123,24 @@ class Client:
         self.host, self.port = self._entry[2], self._entry[3]
 
     def _json_target(self, target, path, body=None, media="application/json"):
-        _, _, host, port, conn_cls = target
-        conn = conn_cls(host, port, timeout=5)
+        _, scheme, host, port, conn_cls = target
+        proxy = None
+        if scheme == "https" and not _is_ip(host):
+            no_proxy = (os.environ.get("NO_PROXY") or os.environ.get("no_proxy") or "").lower()
+            bypassed = any(
+                item == "*" or host == item.lstrip(".") or host.endswith("." + item.lstrip("."))
+                for item in (p.strip().split(":", 1)[0] for p in no_proxy.split(",") if p.strip())
+            )
+            raw_proxy = "" if bypassed else (os.environ.get("HTTPS_PROXY") or os.environ.get("https_proxy") or "").strip()
+            if raw_proxy:
+                pu = urlsplit(raw_proxy if "://" in raw_proxy else "http://" + raw_proxy)
+                need(pu.scheme in ("http", "https") and pu.hostname and pu.username is None and pu.password is None, "invalid_proxy")
+                proxy = (pu.hostname, pu.port or (443 if pu.scheme == "https" else 8080))
+        if proxy is not None:
+            conn = conn_cls(proxy[0], proxy[1], timeout=10)
+            conn.set_tunnel(host, port or 443)
+        else:
+            conn = conn_cls(host, port, timeout=10)
         headers = {"Accept": media, "Connection": "close"}
         if body is not None:
             headers["Content-Type"] = "application/json"
